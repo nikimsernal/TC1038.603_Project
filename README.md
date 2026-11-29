@@ -1,88 +1,109 @@
-# Habit Tracker y Gestor de Productividad Académica
+# ShellCheck: To-do List y Habit Tracker
 
-Proyecto Integrador de la materia **TC1038.603**.
+Proyecto integrador de **TC1038.603 — Fundamentos de programación**.
 
-## Información del estudiante
+**Estudiante:** Kimberly Nikita Serna Lerma
 
-**Nombre:** Kimberly Nikita Serna Lerma
+## Descripción
 
-## Descripción del proyecto
+ShellCheck es una aplicación de escritorio desarrollada en Python.
+Permite organizar tareas, registrar hábitos y consultar el progreso mediante una interfaz gráfica en pygame.
 
-Este proyecto consiste en un sistema de seguimiento de hábitos (*Habit Tracker*) y gestión de tareas (*To-Do List*) desarrollado en Python.
+## Funcionalidades
 
-El objetivo es ayudar al usuario a organizar sus actividades, registrar el progreso de hábitos personales y visualizar estadísticas básicas de productividad.
+- Agregar tareas y marcarlas como completadas o pendientes.
+- Crear hábitos con una meta semanal de 1 a 7 días.
+- Marcar y desmarcar hábitos por día en una matriz semanal.
+- Consultar dos indicadores circulares: tareas completadas y metas semanales.
+- Guardar información entre ejecuciones mediante archivos CSV.
+- Reiniciar la semana sin eliminar el total histórico.
+- Mostrar nombres largos en varias líneas y desplazar listas extensas.
 
-Actualmente el programa permite:
+## Tecnologías
 
-1. To-Do List
+- **Python:** lógica del programa.
+- **pygame-ce:** interfaz gráfica e interacción.
+- **pandas:** resumen de datos y cálculo de porcentajes.
+- **csv:** lectura y escritura de información.
+- **habit_tracker.py:** módulo propio para almacenamiento y resúmenes.
 
-Agregar tareas pendientes.
+Los gráficos se dibujan con pygame y pandas prepara los datos.
 
-Visualizar las tareas registradas.
+## Instalación y ejecución
 
-Eliminar todas las tareas.
+Se recomienda utilizar un entorno virtual, pero tiene la opción de consola.
 
-Guardar y recuperar tareas mediante tasks.csv.
+La interfaz gráfica se abre directamente con:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install -r requirements.txt
+python proyecto_integrador_habit_tracker.py
+```
 
-2. Habit Tracker
+## Uso
 
-Registrar nuevos hábitos y establecer una meta de cumplimiento.
+### Tareas
 
-Visualizar los hábitos y su progreso.
+1. Escribe el nombre de una tarea.
+2. Pulsa **+ Agregar** o **Enter**.
+3. Haz clic en la tarea para marcarla o desmarcarla.
 
-Marcar hábitos como completados en días específicos.
+### Hábitos
 
-Evitar registros duplicados del mismo hábito durante un mismo día.
+1. Escribe el nombre del hábito.
+2. Selecciona una meta semanal de 1 a 7 días.
+3. Pulsa **+ Agregar**.
+4. En **Ritmo semanal**, marca las casillas de los días correspondientes.
 
-Consultar el historial total de hábitos completados.
+Utiliza la rueda del ratón sobre una lista para desplazarte.
 
-3. Weekly Tracking Matrix
+### Indicadores
 
-Registrar el cumplimiento de hábitos durante los siete días de la semana.
+- **Tareas:** porcentaje de tareas completadas respecto al total.
+- **Metas:** porcentaje de cumplimientos respecto a las metas semanales.
+  Cada hábito aporta como máximo su meta.
 
-Visualizar los registros mediante una matriz semanal.
+### Borrado y reinicio
 
-Identificar rápidamente los días en los que se completó cada hábito.
+- **Borrar tareas:** elimina todas las tareas.
+- **Borrar hábitos:** elimina hábitos y sus registros.
+- **Reiniciar semana:** limpia la matriz y conserva el total histórico.
 
-Reiniciar los registros semanales sin eliminar el historial acumulado.
+**Estas acciones se ejecutan con un solo clic, sin confirmación.**
 
-4. Statistics
+## Archivos del proyecto
 
-Calcular el porcentaje de progreso semanal.
+| Archivo | Propósito |
+|---|---|
+| `proyecto_integrador_habit_tracker.py` | Punto de entrada de la aplicación. |
+| `pygame_ui.py` | Interfaz gráfica y eventos. |
+| `habit_tracker.py` | Módulo propio de almacenamiento y resúmenes. |
+| `tasks.csv` | Nombres y estados de las tareas. |
+| `habits.csv` | Hábitos, metas e historial semanal. |
+| `ShellCheck_Logo.svg` | Logotipo. |
+| `requirements.txt` | Dependencias externas. |
 
-Consultar el número de hábitos completados por día.
 
-Visualizar el total histórico de hábitos completados.
+### `tasks.csv`
 
-Obtener indicadores generales del cumplimiento de las metas.
+Columnas: nombre y estado (`0` pendiente, `1` completada).
 
----
+```csv
+Estudiar programación,0
+Entregar actividad,1
+```
 
-Tecnologías y conceptos utilizados
+Los archivos antiguos con solo nombres se cargan como tareas pendientes.
 
-El proyecto utiliza Python y los siguientes conceptos de programación:
+### `habits.csv`
 
-Variables y constantes.
+Columnas: nombre, meta semanal, total histórico y siete estados de lunes a domingo.
 
-Tipos de datos y operaciones aritméticas.
+```csv
+Leer,4,2,1,0,1,0,0,0,0
+```
 
-Condicionales (if, elif, else).
+Cada estado semanal utiliza `0` para pendiente y `1` para completado.
 
-Estructuras de repetición (while, for).
-
-Funciones y parámetros.
-
-Listas y matrices.
-
-Manipulación de cadenas de texto.
-
-Estructuras de selección (match).
-
-Lectura y escritura de archivos CSV.
-
----
-
-## Estado del proyecto
-
-Este repositorio corresponde al avance 3 del Proyecto Integrador. 
-Algunas funcionalidades se encuentran implementadas y serán agregadas como trabajo futuro para etapas posteriores del curso.
+El reinicio semanal es manual. No se conserva un calendario detallado de semanas anteriores.
