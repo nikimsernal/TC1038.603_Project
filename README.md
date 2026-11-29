@@ -31,8 +31,7 @@ Los gráficos se dibujan con pygame y pandas prepara los datos.
 
 ## Instalación y ejecución
 
-Se recomienda utilizar un entorno virtual, pero tiene la opción de consola.
-
+Se recomienda utilizar un entorno virtual.
 La interfaz gráfica se abre directamente con:
 ```bash
 python3 -m venv venv
