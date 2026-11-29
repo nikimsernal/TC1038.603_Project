@@ -56,11 +56,6 @@ Visualizar el total histórico de hábitos completados.
 
 Obtener indicadores generales del cumplimiento de las metas.
 
-5. Planeación futura
-
-- Frontend con HTML y CSS
-- Sincronización con Google Calendar y posiblemente CanvasLM
-
 ---
 
 Tecnologías y conceptos utilizados
